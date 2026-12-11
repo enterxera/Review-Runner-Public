@@ -1,0 +1,30 @@
+name: Auto Review Watcher (Cron)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  watch-and-dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mount Private Review Engine & Run Watcher
+        env:
+          RUNNER_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.REVIEW_VAULT_PAT }}
+          MAX_REVIEWS_PER_RUN: '3'
+        run: |
+          set +x
+          git clone --depth 1 https://${{ secrets.REVIEW_VAULT_PAT }}@github.com/${{ secrets.REVIEW_VAULT_REPO }}.git engine_core
+          cd engine_core
+          python3 review_watcher.py
+
+          if [ -n "$(git status -s processed_reviews.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add processed_reviews.json
+            git commit -m "chore(watcher): record dispatched review episodes [skip ci]"
+            git push origin main
+          fi

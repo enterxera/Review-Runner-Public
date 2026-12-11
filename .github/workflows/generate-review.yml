@@ -1,0 +1,74 @@
+name: Automated English Anime Review Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      anime_title:
+        description: 'Anime Title (e.g. Black Clover)'
+        required: true
+      episode:
+        description: 'Episode Number (e.g. 171)'
+        required: true
+      source_url:
+        description: 'Direct .torrent / magnet / video URL'
+        required: true
+      voice:
+        description: 'Edge-TTS English Voice'
+        required: false
+        default: 'en-US-AndrewNeural'
+  repository_dispatch:
+    types: [generate_review_video]
+
+jobs:
+  build-review-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install FFmpeg, Aria2, and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg aria2
+          pip install --quiet edge-tts
+
+      - name: Mount Private Review Engine
+        run: |
+          set +x
+          git clone --depth 1 https://${{ secrets.REVIEW_VAULT_PAT }}@github.com/${{ secrets.REVIEW_VAULT_REPO }}.git engine_core
+
+      - name: Download Episode Source
+        env:
+          SOURCE_URL: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.source_url || inputs.source_url }}
+        run: |
+          mkdir -p work_in output
+          aria2c --seed-time=0 --bt-stop-timeout=90 --max-connection-per-server=8 -d work_in "$SOURCE_URL"
+          VIDEO_FILE=$(find work_in -type f \( -iname "*.mkv" -o -iname "*.mp4" \) | head -n 1)
+          echo "VIDEO_FILE=$VIDEO_FILE" >> $GITHUB_ENV
+
+      - name: Generate English Review Video & Upload to YouTube
+        env:
+          ANIME_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.anime_title || inputs.anime_title }}
+          EPISODE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.episode || inputs.episode }}
+          VOICE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.voice || inputs.voice || 'en-US-AndrewNeural' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          LOGO_ARG=""
+          if [ -f "engine_core/logo.png" ]; then LOGO_ARG="--logo engine_core/logo.png"; fi
+          python3 engine_core/review_video_generator.py \
+            --input "$VIDEO_FILE" \
+            --title "$ANIME_TITLE" \
+            --episode "$EPISODE" \
+            --voice "$VOICE" \
+            $LOGO_ARG \
+            --output "output/review_${EPISODE}.mp4"
+
+      - name: Upload Review Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-video-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            output/*.jpg
+          retention-days: 7
