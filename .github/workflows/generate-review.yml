@@ -50,6 +50,7 @@ jobs:
           ANIME_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.anime_title || inputs.anime_title }}
           EPISODE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.episode || inputs.episode }}
           VOICE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.voice || inputs.voice || 'en-US-AndrewNeural' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
