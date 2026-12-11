@@ -57,7 +57,7 @@ jobs:
         run: |
           LOGO_ARG=""
           if [ -f "engine_core/logo.png" ]; then LOGO_ARG="--logo engine_core/logo.png"; fi
-          python3 engine_core/review_video_generator.py \
+          python3 -u engine_core/review_video_generator.py \
             --input "$VIDEO_FILE" \
             --mal-id "$MAL_ID" \
             --title "$ANIME_TITLE" \
