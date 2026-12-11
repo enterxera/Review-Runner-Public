@@ -3,6 +3,10 @@ name: Automated English Anime Review Video
 on:
   workflow_dispatch:
     inputs:
+      mal_id:
+        description: 'MAL ID (optional)'
+        required: false
+        default: ''
       anime_title:
         description: 'Anime Title (e.g. Black Clover)'
         required: true
@@ -24,9 +28,59 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Build 4-Job Parallel Matrix
+        id: set-matrix
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PAYLOAD_ITEMS: ${{ toJson(github.event.client_payload.items) }}
+          PAYLOAD_SINGLE: ${{ toJson(github.event.client_payload) }}
+          INPUT_MAL_ID: ${{ inputs.mal_id }}
+          INPUT_TITLE: ${{ inputs.anime_title }}
+          INPUT_EP: ${{ inputs.episode }}
+          INPUT_URL: ${{ inputs.source_url }}
+          INPUT_VOICE: ${{ inputs.voice }}
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          ev = os.environ.get("EVENT_NAME", "")
+          items = []
+          if ev == "repository_dispatch":
+              raw_items = os.environ.get("PAYLOAD_ITEMS", "")
+              try:
+                  parsed = json.loads(raw_items)
+                  if isinstance(parsed, list) and parsed:
+                      items = parsed
+              except Exception:
+                  pass
+              if not items:
+                  single = json.loads(os.environ.get("PAYLOAD_SINGLE", "{}") or "{}")
+                  if single.get("source_url"):
+                      items = [single]
+          else:
+              items = [{
+                  "mal_id": os.environ.get("INPUT_MAL_ID", ""),
+                  "anime_title": os.environ.get("INPUT_TITLE", ""),
+                  "episode": os.environ.get("INPUT_EP", ""),
+                  "source_url": os.environ.get("INPUT_URL", ""),
+                  "voice": os.environ.get("INPUT_VOICE", "en-US-AndrewNeural") or "en-US-AndrewNeural",
+              }]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("matrix=" + json.dumps({"include": items[:4]}) + "\n")
+          EOF
+
   build-review-video:
+    needs: prepare-matrix
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJson(needs.prepare-matrix.outputs.matrix) }}
     container:
       image: ghcr.io/${{ github.repository_owner }}/review-runner:latest
       credentials:
@@ -40,19 +94,19 @@ jobs:
 
       - name: Download Episode Source
         env:
-          SOURCE_URL: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.source_url || inputs.source_url }}
+          SOURCE_URL: ${{ matrix.source_url }}
         run: |
-          mkdir -p work_in output
+          mkdir -p work_in output mapping_out
           aria2c --seed-time=0 --bt-stop-timeout=90 --max-connection-per-server=8 -d work_in "$SOURCE_URL"
           VIDEO_FILE=$(find work_in -type f \( -iname "*.mkv" -o -iname "*.mp4" \) | head -n 1)
           echo "VIDEO_FILE=$VIDEO_FILE" >> $GITHUB_ENV
 
-      - name: Generate 1080p English Review Video & Upload to YouTube
+      - name: Generate 1080p FrameVMax Review Video & Upload Public to YouTube
         env:
-          MAL_ID: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.mal_id || '' }}
-          ANIME_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.anime_title || inputs.anime_title }}
-          EPISODE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.episode || inputs.episode }}
-          VOICE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.voice || inputs.voice || 'en-US-AndrewNeural' }}
+          MAL_ID: ${{ matrix.mal_id }}
+          ANIME_TITLE: ${{ matrix.anime_title }}
+          EPISODE: ${{ matrix.episode }}
+          VOICE: ${{ matrix.voice || 'en-US-AndrewNeural' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -68,25 +122,75 @@ jobs:
             --title "$ANIME_TITLE" \
             --episode "$EPISODE" \
             --voice "$VOICE" \
-            --mapping-file "engine_core/review_mappings.json" \
+            --mapping-file "mapping_out/map_${MAL_ID}_${EPISODE}.json" \
             $LOGO_ARG \
-            --output "output/review_${EPISODE}_1080p.mp4"
+            --output "output/review_${MAL_ID}_${EPISODE}_1080p.mp4"
 
+      - name: Upload Mapping Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-map-${{ matrix.mal_id }}-${{ matrix.episode }}-${{ github.run_id }}
+          path: mapping_out/*.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Upload Review Video & Thumbnail Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-video-${{ matrix.mal_id }}-${{ matrix.episode }}-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            output/*.jpg
+          retention-days: 3
+
+  sync-mappings:
+    needs: build-review-video
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Mapping Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: review-map-*-${{ github.run_id }}
+          path: collected_maps
+          merge-multiple: true
+
+      - name: Atomic Sync to Review-Engine-Private
+        run: |
+          set +x
+          git clone --depth 1 https://${{ secrets.REVIEW_VAULT_PAT }}@github.com/${{ secrets.REVIEW_VAULT_REPO }}.git engine_core
+          python3 - << 'EOF'
+          import glob, json, os
+          db_path = "engine_core/review_mappings.json"
+          db = {}
+          if os.path.exists(db_path):
+              try:
+                  db = json.load(open(db_path, "r", encoding="utf-8"))
+              except Exception:
+                  db = {}
+          changed = False
+          for fp in glob.glob("collected_maps/*.json"):
+              try:
+                  part = json.load(open(fp, "r", encoding="utf-8"))
+                  for mal_id, entry in part.items():
+                      target = db.setdefault(str(mal_id), {"title": entry.get("title", ""), "episodes": {}})
+                      if entry.get("title"):
+                          target["title"] = entry["title"]
+                      for ep, ep_data in (entry.get("episodes") or {}).items():
+                          target.setdefault("episodes", {})[str(ep)] = ep_data
+                          changed = True
+              except Exception as exc:
+                  print("Skip bad map:", fp, exc)
+          if changed:
+              json.dump(db, open(db_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+          EOF
           cd engine_core
           if [ -n "$(git status -s review_mappings.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add review_mappings.json
-            git commit -m "chore(mapping): sync review mapping for MAL ${MAL_ID} Ep ${EPISODE} [skip ci]"
+            git commit -m "chore(mapping): atomic batch sync review mappings [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi
-
-      - name: Upload Review Video Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: review-video-${{ github.run_id }}
-          path: |
-            output/*.mp4
-            output/*.jpg
-          retention-days: 7
