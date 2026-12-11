@@ -44,8 +44,9 @@ jobs:
           VIDEO_FILE=$(find work_in -type f \( -iname "*.mkv" -o -iname "*.mp4" \) | head -n 1)
           echo "VIDEO_FILE=$VIDEO_FILE" >> $GITHUB_ENV
 
-      - name: Generate English Review Video & Upload to YouTube
+      - name: Generate 1080p English Review Video & Upload to YouTube
         env:
+          MAL_ID: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.mal_id || '' }}
           ANIME_TITLE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.anime_title || inputs.anime_title }}
           EPISODE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.episode || inputs.episode }}
           VOICE: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.voice || inputs.voice || 'en-US-AndrewNeural' }}
@@ -58,11 +59,23 @@ jobs:
           if [ -f "engine_core/logo.png" ]; then LOGO_ARG="--logo engine_core/logo.png"; fi
           python3 engine_core/review_video_generator.py \
             --input "$VIDEO_FILE" \
+            --mal-id "$MAL_ID" \
             --title "$ANIME_TITLE" \
             --episode "$EPISODE" \
             --voice "$VOICE" \
+            --mapping-file "engine_core/review_mappings.json" \
             $LOGO_ARG \
-            --output "output/review_${EPISODE}.mp4"
+            --output "output/review_${EPISODE}_1080p.mp4"
+
+          cd engine_core
+          if [ -n "$(git status -s review_mappings.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git pull --rebase origin main
+            git add review_mappings.json
+            git commit -m "chore(mapping): sync review mapping for MAL ${MAL_ID} Ep ${EPISODE} [skip ci]"
+            git push origin main
+          fi
 
       - name: Upload Review Video Artifact
         uses: actions/upload-artifact@v4

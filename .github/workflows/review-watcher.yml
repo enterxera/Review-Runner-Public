@@ -14,7 +14,8 @@ jobs:
         env:
           RUNNER_REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.REVIEW_VAULT_PAT }}
-          MAX_REVIEWS_PER_RUN: '3'
+          MAL_CLIENT_ID: ${{ secrets.MAL_CLIENT_ID }}
+          MAX_REVIEWS_PER_RUN: '2'
         run: |
           set +x
           git clone --depth 1 https://${{ secrets.REVIEW_VAULT_PAT }}@github.com/${{ secrets.REVIEW_VAULT_REPO }}.git engine_core
