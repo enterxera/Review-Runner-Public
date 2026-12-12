@@ -278,5 +278,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "56733": {
+    "title": "Magical Explorer",
+    "episodes": {
+      "12": {
+        "youtubeId": "Ytj0JO1jb2Y",
+        "url": "https://youtu.be/Ytj0JO1jb2Y",
+        "quality": "1080p"
+      }
+    }
   }
 }
