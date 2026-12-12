@@ -148,7 +148,14 @@ jobs:
     needs: build-review-video
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
+      - name: Checkout Public Runner Repo
+        uses: actions/checkout@v4
+        with:
+          path: public_runner
+
       - name: Download All Mapping Artifacts
         uses: actions/download-artifact@v4
         with:
@@ -156,7 +163,7 @@ jobs:
           path: collected_maps
           merge-multiple: true
 
-      - name: Atomic Sync to Review-Engine-Private
+      - name: Atomic Sync to Review-Engine-Private & Public Mirror
         run: |
           set +x
           git clone --depth 1 https://${{ secrets.REVIEW_VAULT_PAT }}@github.com/${{ secrets.REVIEW_VAULT_REPO }}.git engine_core
@@ -185,12 +192,22 @@ jobs:
           if changed:
               json.dump(db, open(db_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
           EOF
+          cp engine_core/review_mappings.json public_runner/review_mappings.json
           cd engine_core
           if [ -n "$(git status -s review_mappings.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add review_mappings.json
             git commit -m "chore(mapping): atomic batch sync review mappings [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
+          cd ../public_runner
+          if [ -n "$(git status -s review_mappings.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add review_mappings.json
+            git commit -m "chore(mapping): mirror public review_mappings.json [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi
