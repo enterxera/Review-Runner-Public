@@ -218,5 +218,25 @@
         "quality": "1080p"
       }
     }
+  },
+  "61153": {
+    "title": "A Tale of the Secret Saint",
+    "episodes": {
+      "12": {
+        "youtubeId": "g0pn3il1j_c",
+        "url": "https://youtu.be/g0pn3il1j_c",
+        "quality": "1080p"
+      }
+    }
+  },
+  "59787": {
+    "title": "Romelia War Chronicle",
+    "episodes": {
+      "11": {
+        "youtubeId": "CCLsglKKRpU",
+        "url": "https://youtu.be/CCLsglKKRpU",
+        "quality": "1080p"
+      }
+    }
   }
 }
