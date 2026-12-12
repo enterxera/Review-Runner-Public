@@ -248,5 +248,25 @@
         "quality": "1080p"
       }
     }
+  },
+  "62524": {
+    "title": "#I'm Looking For a Zombie",
+    "episodes": {
+      "10": {
+        "youtubeId": "xh3KBOr5W2U",
+        "url": "https://youtu.be/xh3KBOr5W2U",
+        "quality": "1080p"
+      }
+    }
+  },
+  "61967": {
+    "title": "Black Clover Season 2",
+    "episodes": {
+      "11": {
+        "youtubeId": "x9RZ_QOrLQI",
+        "url": "https://youtu.be/x9RZ_QOrLQI",
+        "quality": "1080p"
+      }
+    }
   }
 }
