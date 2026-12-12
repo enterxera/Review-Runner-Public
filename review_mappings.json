@@ -288,5 +288,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "63053": {
+    "title": "Horror Collector",
+    "episodes": {
+      "10": {
+        "youtubeId": "K8yvLix_mWY",
+        "url": "https://youtu.be/K8yvLix_mWY",
+        "quality": "1080p"
+      }
+    }
   }
 }
