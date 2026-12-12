@@ -70,7 +70,7 @@ jobs:
                   "voice": os.environ.get("INPUT_VOICE", "en-US-AndrewNeural") or "en-US-AndrewNeural",
               }]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write("matrix=" + json.dumps({"include": items[:4]}) + "\n")
+              f.write("matrix=" + json.dumps({"include": items[:30]}) + "\n")
           EOF
 
   build-review-video:
