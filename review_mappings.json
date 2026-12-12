@@ -208,5 +208,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "235": {
+    "title": "Case Closed",
+    "episodes": {
+      "1223": {
+        "youtubeId": "nFOqWuzL2mE",
+        "url": "https://youtu.be/nFOqWuzL2mE",
+        "quality": "1080p"
+      }
+    }
   }
 }
