@@ -198,5 +198,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "61999": {
+    "title": "The Vermilion Mask",
+    "episodes": {
+      "10": {
+        "youtubeId": "zgL_SRetof0",
+        "url": "https://youtu.be/zgL_SRetof0",
+        "quality": "1080p"
+      }
+    }
   }
 }
