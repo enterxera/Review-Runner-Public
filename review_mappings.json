@@ -328,5 +328,25 @@
         "quality": "1080p"
       }
     }
+  },
+  "64505": {
+    "title": "Ace of Diamond Act II Season 2 Part 2",
+    "episodes": {
+      "10": {
+        "youtubeId": "lGAt8g9tKFk",
+        "url": "https://youtu.be/lGAt8g9tKFk",
+        "quality": "1080p"
+      }
+    }
+  },
+  "61603": {
+    "title": "Aoashi Season 2",
+    "episodes": {
+      "11": {
+        "youtubeId": "O7id0MhQHU4",
+        "url": "https://youtu.be/O7id0MhQHU4",
+        "quality": "1080p"
+      }
+    }
   }
 }
