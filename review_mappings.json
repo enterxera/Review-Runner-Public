@@ -348,5 +348,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "60153": {
+    "title": "Rilakkuma",
+    "episodes": {
+      "36": {
+        "youtubeId": "ZDP9vNpruiI",
+        "url": "https://youtu.be/ZDP9vNpruiI",
+        "quality": "1080p"
+      }
+    }
   }
 }
