@@ -483,5 +483,65 @@
         "quality": "1080p"
       }
     }
+  },
+  "63367": {
+    "title": "Dragon Ball Super: Beerus",
+    "episodes": {
+      "10": {
+        "youtubeId": "4M7zkIeKQJU",
+        "url": "https://youtu.be/4M7zkIeKQJU",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63753": {
+    "title": "From Far Away",
+    "episodes": {
+      "11": {
+        "youtubeId": "0pF_h7zBbWQ",
+        "url": "https://youtu.be/0pF_h7zBbWQ",
+        "quality": "1080p"
+      }
+    }
+  },
+  "65169": {
+    "title": "I'm Dating a Dark Summoner Omake Shorts",
+    "episodes": {
+      "11": {
+        "youtubeId": "YUS-Obwn2-Q",
+        "url": "https://youtu.be/YUS-Obwn2-Q",
+        "quality": "1080p"
+      }
+    }
+  },
+  "61323": {
+    "title": "Blue Box Season 2",
+    "episodes": {
+      "10": {
+        "youtubeId": "kbMyRK6Nx5M",
+        "url": "https://youtu.be/kbMyRK6Nx5M",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63751": {
+    "title": "Tank Chair",
+    "episodes": {
+      "11": {
+        "youtubeId": "Qhg_KimtYPo",
+        "url": "https://youtu.be/Qhg_KimtYPo",
+        "quality": "1080p"
+      }
+    }
+  },
+  "64503": {
+    "title": "Mission: Yozakura Family Season 2 Part 2",
+    "episodes": {
+      "10": {
+        "youtubeId": "6Qim2Onmmkw",
+        "url": "https://youtu.be/6Qim2Onmmkw",
+        "quality": "1080p"
+      }
+    }
   }
 }
