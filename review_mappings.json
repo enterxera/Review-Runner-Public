@@ -318,5 +318,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "63042": {
+    "title": "Star Detective Precure!",
+    "episodes": {
+      "45": {
+        "youtubeId": "t0ul7vJfvxg",
+        "url": "https://youtu.be/t0ul7vJfvxg",
+        "quality": "1080p"
+      }
+    }
   }
 }
