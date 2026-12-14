@@ -553,5 +553,15 @@
         "quality": "1080p"
       }
     }
+  },
+  "63098": {
+    "title": "Psyren",
+    "episodes": {
+      "8": {
+        "youtubeId": "CMcaUV92zFs",
+        "url": "https://youtu.be/CMcaUV92zFs",
+        "quality": "1080p"
+      }
+    }
   }
 }
