@@ -465,11 +465,16 @@
     }
   },
   "61140": {
-    "title": "Suikoden: The Anime",
+    "title": "Suikoden: The Anime Season 1",
     "episodes": {
       "10": {
         "youtubeId": "dCGS6skA7LI",
         "url": "https://youtu.be/dCGS6skA7LI",
+        "quality": "1080p"
+      },
+      "11": {
+        "youtubeId": "FIdyWG_KNR4",
+        "url": "https://youtu.be/FIdyWG_KNR4",
         "quality": "1080p"
       }
     }
@@ -570,6 +575,46 @@
       "11": {
         "youtubeId": "QQJ4zKjA6jY",
         "url": "https://youtu.be/QQJ4zKjA6jY",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63382": {
+    "title": "Nia Liston: The Merciless Maiden Season 1",
+    "episodes": {
+      "11": {
+        "youtubeId": "nEMAi-W1lTE",
+        "url": "https://youtu.be/nEMAi-W1lTE",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63818": {
+    "title": "Battle Spirits [Re] Zekkai no Ku Season 1",
+    "episodes": {
+      "10": {
+        "youtubeId": "vRc7qT6Stzg",
+        "url": "https://youtu.be/vRc7qT6Stzg",
+        "quality": "1080p"
+      }
+    }
+  },
+  "62696": {
+    "title": "Super Psychic Policeman Chojo Season 1",
+    "episodes": {
+      "11": {
+        "youtubeId": "hizimfFwwKc",
+        "url": "https://youtu.be/hizimfFwwKc",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63754": {
+    "title": "The Cold Sato-san is Only Sweet to Me Season 1",
+    "episodes": {
+      "11": {
+        "youtubeId": "_wUohnK-iAo",
+        "url": "https://youtu.be/_wUohnK-iAo",
         "quality": "1080p"
       }
     }
