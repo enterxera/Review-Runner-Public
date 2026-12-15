@@ -146,11 +146,6 @@
         "youtubeId": "x9RZ_QOrLQI",
         "url": "https://youtu.be/x9RZ_QOrLQI",
         "quality": "1080p"
-      },
-      "181": {
-        "youtubeId": "_36qUp7VwOw",
-        "url": "https://youtu.be/_36qUp7VwOw",
-        "quality": "1080p"
       }
     }
   },
@@ -565,6 +560,16 @@
       "8": {
         "youtubeId": "CMcaUV92zFs",
         "url": "https://youtu.be/CMcaUV92zFs",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63431": {
+    "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life Season 1",
+    "episodes": {
+      "11": {
+        "youtubeId": "QQJ4zKjA6jY",
+        "url": "https://youtu.be/QQJ4zKjA6jY",
         "quality": "1080p"
       }
     }
