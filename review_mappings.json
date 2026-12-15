@@ -530,11 +530,16 @@
     }
   },
   "63489": {
-    "title": "Red River",
+    "title": "Red River Season 1",
     "episodes": {
       "23": {
         "youtubeId": "pFmpvWie6_I",
         "url": "https://youtu.be/pFmpvWie6_I",
+        "quality": "1080p"
+      },
+      "24": {
+        "youtubeId": "-QBkmYv6x4Y",
+        "url": "https://youtu.be/-QBkmYv6x4Y",
         "quality": "1080p"
       }
     }
