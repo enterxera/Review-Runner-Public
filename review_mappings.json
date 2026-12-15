@@ -471,6 +471,11 @@
         "youtubeId": "dCGS6skA7LI",
         "url": "https://youtu.be/dCGS6skA7LI",
         "quality": "1080p"
+      },
+      "11": {
+        "youtubeId": "htgUJrqenZs",
+        "url": "https://youtu.be/htgUJrqenZs",
+        "quality": "1080p"
       }
     }
   },
@@ -580,6 +585,26 @@
       "11": {
         "youtubeId": "02ltHpsaumo",
         "url": "https://youtu.be/02ltHpsaumo",
+        "quality": "1080p"
+      }
+    }
+  },
+  "63818": {
+    "title": "Battle Spirits [Re] Zekkai no Ku",
+    "episodes": {
+      "10": {
+        "youtubeId": "CTzfPTvefts",
+        "url": "https://youtu.be/CTzfPTvefts",
+        "quality": "1080p"
+      }
+    }
+  },
+  "62696": {
+    "title": "Super Psychic Policeman Chojo",
+    "episodes": {
+      "11": {
+        "youtubeId": "RQuCQmto5HM",
+        "url": "https://youtu.be/RQuCQmto5HM",
         "quality": "1080p"
       }
     }
