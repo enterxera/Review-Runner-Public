@@ -56,6 +56,11 @@
         "youtubeId": "sCOGeff6HmU",
         "url": "https://youtu.be/sCOGeff6HmU",
         "quality": "1080p"
+      },
+      "11": {
+        "youtubeId": "U_t1-6iFMqA",
+        "url": "https://youtu.be/U_t1-6iFMqA",
+        "quality": "1080p"
       }
     }
   },
@@ -350,11 +355,16 @@
     }
   },
   "64084": {
-    "title": "The World's Strongest Witch",
+    "title": "The World's Strongest Witch Season 1",
     "episodes": {
       "10": {
         "youtubeId": "Of99SfEz5pc",
         "url": "https://youtu.be/Of99SfEz5pc",
+        "quality": "1080p"
+      },
+      "11": {
+        "youtubeId": "9vaVhaFIY3Y",
+        "url": "https://youtu.be/9vaVhaFIY3Y",
         "quality": "1080p"
       }
     }
