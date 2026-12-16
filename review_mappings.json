@@ -490,11 +490,16 @@
     }
   },
   "59415": {
-    "title": "Dark Machine: The Animation",
+    "title": "Dark Machine: The Animation Season 1",
     "episodes": {
       "9": {
         "youtubeId": "0rBpBpMqLmE",
         "url": "https://youtu.be/0rBpBpMqLmE",
+        "quality": "1080p"
+      },
+      "10": {
+        "youtubeId": "w7MwxUK1enw",
+        "url": "https://youtu.be/w7MwxUK1enw",
         "quality": "1080p"
       }
     }
